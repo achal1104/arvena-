@@ -249,3 +249,48 @@ td,th{text-align:left;padding:14px;border-bottom:1px solid #e6e8ef;vertical-alig
 #root main section>*:not(.slides,.dots,.adv,p,form),#root footer>*{max-width:none}
 #root main .trio,#root main .wide{max-width:none}
 }
+
+/* property card: one padding only, so text, price and button line up */
+#root .card.home{padding:0}
+#root .home>div{padding:20px 22px}
+#root .home .price{padding:16px 0 0;align-items:center}
+@media(max-width:600px){
+#root .home>div{padding:16px}
+#root .home .price>span,#root .home .price .btn{flex:1 1 100%}
+#root .home .price .btn{display:block;text-align:center}
+}
+
+/* ===== mobile fix: home hero + How It Works hero (styles.css cha shevti paste kara) ===== */
+@media(max-width:800px){
+  /* How It Works: photo var, text khali */
+  #root .ph.ph-how{display:block;margin:10px;padding:0;min-height:0;background:#f3efe7}
+  #root .ph-how .ph-bg{position:static;display:block;height:clamp(220px,62vw,380px);animation:none;object-position:center}
+  #root .ph-how .ph-text{margin:-28px 10px 10px;padding:24px 18px;gap:16px;max-width:none;background:#fff;border-radius:20px;animation:rise .6s ease}
+  #root .ph-how h1{font-size:clamp(1.7rem,8vw,2.6rem);line-height:1.15}
+  #root .ph-how p{font-size:1rem}
+
+  /* Home hero */
+  #root main .hx{margin:8px 10px;padding:48px 18px 18px;min-height:0;border-radius:22px}
+  #root .hx h1{font-size:clamp(1.6rem,7.6vw,2.8rem);line-height:1.15;overflow-wrap:normal;text-wrap:balance}
+  #root .hx p{font-size:1rem;margin:16px 0 24px}
+  #root .hx .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+  #root .hx .stats b{font-size:clamp(1.25rem,6.2vw,2.2rem);white-space:nowrap}
+  #root .hx .stats>*{min-width:0;font-size:.8rem;line-height:1.35}
+  #root .hx .adv{position:static;margin-top:22px;padding:14px 16px;gap:14px;border-radius:16px;justify-content:center}
+  #root .hx .adv img{width:104px;flex:none}
+  #root .dots{top:18px;right:18px}
+}
+/* Featured Home heading */
+#root .gal{position:relative;margin-top:80px}
+#root .gal::before{
+  content:"Featured Home";
+  position:absolute;
+  left:0;
+  bottom:calc(100% + 20px);
+  font:700 2.8rem/1.2 'Plus Jakarta Sans',sans-serif;
+  color:#19181c;
+}
+@media(max-width:600px){
+  #root .gal{margin-top:56px}
+  #root .gal::before{font-size:1.8rem;bottom:calc(100% + 14px)}
+}
